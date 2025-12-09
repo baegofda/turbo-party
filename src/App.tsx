@@ -1,4 +1,5 @@
 import Confetti from "react-confetti";
+import { Toaster } from "react-hot-toast";
 import "./App.css";
 import Ticket from "./components/Ticket";
 import { CONFETTI_CONFIG } from "./constants/partyInfo";
@@ -28,6 +29,34 @@ function App() {
         />
       )}
       <Ticket onTicketClick={triggerConfetti} />
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          duration: 2000,
+          style: {
+            background: "#2d2d2d",
+            color: "#ffffff",
+            borderRadius: "8px",
+            fontSize: "14px",
+            padding: "12px 16px",
+          },
+          success: {
+            iconTheme: {
+              primary: "#4ade80",
+              secondary: "#ffffff",
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: "#ef4444",
+              secondary: "#ffffff",
+            },
+            style: {
+              background: "#d32f2f",
+            },
+          },
+        }}
+      />
     </main>
   );
 }

@@ -7,6 +7,14 @@ export interface PartyInfo {
     url: string;
   };
   dressCode: string;
+  fee: {
+    amount: string;
+    account: {
+      bank: string;
+      number: string;
+      owner: string;
+    };
+  };
   message: {
     greeting: string;
     body: string;
@@ -37,6 +45,14 @@ export const PARTY_INFO: PartyInfo = {
     url: "https://naver.me/xSFaf30Y",
   },
   dressCode: "편안한 복장",
+  fee: {
+    amount: "5만원",
+    account: {
+      bank: "기업은행",
+      number: "576-018679-01-015",
+      owner: "이준호",
+    },
+  },
   message: {
     greeting: "축하합니다~ 🎉",
     body: "털보의 크리스마스 이브 파티에",
@@ -70,5 +86,3 @@ export const CONFETTI_CONFIG: ConfettiConfig = {
   numberOfPieces: 200,
   gravity: 0.3,
 };
-
-
