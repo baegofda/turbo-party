@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PARTY_INFO } from "../constants/partyInfo";
 import MessageSection from "./MessageSection";
 import PartyDetails from "./PartyDetails";
@@ -11,9 +11,21 @@ interface TicketProps {
 
 const Ticket = ({ onTicketClick }: TicketProps) => {
   const cardRef = useRef<HTMLElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768 || "ontouchstart" in window);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const applyTilt = (x: number, y: number) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || isMobile) return;
 
     const card = cardRef.current;
     const rect = card.getBoundingClientRect();
@@ -29,12 +41,16 @@ const Ticket = ({ onTicketClick }: TicketProps) => {
   };
 
   const resetTilt = () => {
+    if (!cardRef.current || isMobile) return;
+
     if (cardRef.current) {
       cardRef.current.style.transform = "";
     }
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (isMobile) return;
+
     if (!cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
